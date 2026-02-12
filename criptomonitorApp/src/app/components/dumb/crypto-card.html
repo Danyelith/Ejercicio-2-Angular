@@ -1,0 +1,32 @@
+<!-- creé el contenedor principal para la tarjeta de cada criptomoneda -->
+<!-- si la alerta está activada, se agrega una clase llamada "alerta" -->
+<div class="card" [class.alerta]="alerta">
+  <!-- coloqué el nombre de la criptomoneda que recibí en el input -->
+  <h2>{{ crypto.cryptoName }}</h2> 
+
+  <!-- se agrupa la parte del precio, para mostrarlo bien -->
+  <div class="precio-row">
+    <!-- escribí la etiqueta que dice "Precio" -->
+    <span class="precio-label">Precio:</span>
+
+    <!-- se muestra el número del precio de la criptomoneda -->
+    <!-- hago uso de la directiva appChangeColor para cambiar el color si sube o baja -->
+    <span
+      class="precio-numero"
+      appChangeColor
+      [precio]="crypto.currentPrice">
+       <!-- se muestra el precio actual -->
+      {{ crypto.currentPrice | number:'1.2-2' }}$
+    </span>
+  </div>
+  
+  <!-- se muestra el porcentaje de cambio -->
+  <!-- si es positivo se pone verde, si es negativo se pone rojo -->
+  <span
+    class="variacion-col"
+    [class.positivo]="crypto.changePercent > 0"
+    [class.negativo]="crypto.changePercent < 0">
+    <!-- se muestra el porcentaje de cambio, tal como se recibe -->
+    {{ crypto.changePercent | number:'1.2-2' }}%
+  </span>
+</div>

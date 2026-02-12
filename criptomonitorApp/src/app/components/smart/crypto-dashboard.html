@@ -1,0 +1,39 @@
+  <section class="dashboard-header"> <!-- creé una clase para darle estilos -->
+      <h2>Monitoreo de Criptoactivos</h2> <!-- coloqué el título principal de la sección -->
+
+      <div class="controls"> 
+        <label>
+          <span class="label-text">Alerta (Umbral)</span>
+          <!-- aquí el usuario puede poner el precio umbral para activar la alerta -->
+          <input type="number"         
+            [value]="precioAlerta()" 
+            (input)="precioAlerta.set(+$any($event.target).value)"> 
+          <!-- cada vez que el usuario cambie algún valor, se actualiza el precio de alerta -->
+        </label>
+        
+        <div class="stats">
+          <span>
+            Promedio: <!-- se muestra el promedio de los precios que calculamos -->
+            {{ stats().promedio | number:'1.2-2' }} 
+            <!-- muestra el promedio tal cual, sin necesidad de un formato complicado -->
+          </span>
+
+          <span>
+            Volatilidad: <!-- se muestra cuán variable es el precio de las criptomonedas -->
+            {{ stats().volatilidad | number:'1.2-2' }}
+          </span>
+        </div>
+      </div>
+    </section>
+     
+  <!-- se muestran las tarjetas de criptomonedas -->
+  <div class="cards">
+    @for (crypto of rawPrices(); track crypto.cryptoName) {
+      <!-- por cada criptomoneda, se muestra una tarjeta con su información -->
+      <app-crypto-card
+        [crypto]="crypto"
+        [umbralAlerta]="precioAlerta()">
+        <!-- se pasa los datos y el precio de alerta a la tarjeta -->
+      </app-crypto-card>
+    }
+  </div>

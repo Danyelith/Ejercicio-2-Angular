@@ -1,0 +1,162 @@
+/* estilos crypto-card.html donde se muestra cada criptomoneda del dashboard */
+
+.card {
+  background: #111827; /* Puse un fondo oscuro para que la tarjeta se vea más moderna */
+  color: #e5e7eb;
+  padding: 24px;
+  border-radius: 14px;
+  width: auto;    
+  box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+}
+
+/* organiza todas las tarjetas de criptoactivos en forma de cuadrícula 
+  para que se adapten al tamaño de la pantalla */
+
+.cards {
+  display: grid; /* Usé grid para ordenar las tarjetas automáticamente */
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 50px auto 0 auto;
+}
+
+/* aplica un pequeño efecto visual cuando el usuario pasa el mouse sobre una tarjeta 
+   para que se sienta interactiva */
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8);
+}
+
+/* cambia el estilo de la tarjeta cuando el precio supera el umbral de alerta definido por el usuario */
+.card.alerta {
+  border: 2px solid #ef4444;
+  background: #3b1d1d;
+}
+
+/* coloca el texto "Precio" y el valor numérico en una misma fila para que se vean ordenados */
+.precio-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+/* es el estilo del texto que indica el nombre del dato, en este caso el precio */
+.precio-label {
+  font-size: 1.4rem;
+  color: #ffffff;
+  width: 300px;
+}
+
+/* coloca el número del precio que se va a actualizar en tiempo real usando signals y Web Workers */
+.precio-numero {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+/* coloca el porcentaje de variación del precio debajo del precio principal para que sea fácil de leer */
+.variacion-col {
+  font-size: 1.4rem;
+  margin-left: 280px;
+}
+
+/* usé color verde cuando el porcentaje de cambio del precio es positivo */
+.positivo {
+  color: green; 
+}
+
+/* usé color rojo cuando el porcentaje de cambio del precio es negativo */
+.negativo {
+  color: #ef4444;
+}
+
+/* son los estilos generales para toda la mini aplicación de monitoreo de criptoactivos */
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* en esta clase la use junto con la directiva personalizada para resaltar cuando el precio sube o baja */
+.flash {
+  animation: flash 0.5s ease-in-out;
+}
+
+/* organiza el encabezado del dashboard donde se muestra el título y los controles */
+.dashboard-header {
+  display: flex; /* Usé flex para alinear el texto del precio en una sola fila */
+  flex-direction: column;
+  gap: 20px; 
+}
+
+/* coloqué el título principal del monitoreo de criptoactivos */
+.dashboard-header h2 {
+  margin: 0;
+  padding: 12px 24px; 
+  background: #343a40;
+  padding: 16px;
+  padding-left: 80px;
+  color: #ffffff;
+  font-family: Arial;
+}
+
+/* coloca los controles del usuario y las estadísticas en una misma sección */
+.controls {
+  display: flex;
+  margin-top: 40px;  
+  align-items: flex-end;
+  gap: 16px;
+  padding-left: 84px;
+}
+
+/* organiza el texto y el input donde el usuario define el umbral de alerta */
+.controls label {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: black;
+}
+
+/* destaca el texto que indica el valor del umbral de alerta */
+.label-text {
+  font-size: 1.2rem;
+  font-weight: 500;           
+  font-family: Arial;
+  color: black;
+  margin-top: 6px;
+  font-weight: bold; 
+}
+
+
+/* destaca el texto que indica el valor del umbral de alerta */
+.controls input {
+  border: 1px solid grey;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: black;
+  font-size: 0.95rem;
+  width: 100px;
+}
+
+/* muestra las estadísticas calculadas en el Web Worker de promedio y volatilidad */
+.stats {
+  display: flex; 
+  gap: 16px;
+  font-size: 1.2rem;
+  color: #ffffff;
+  font-family: Arial;
+}
+
+/* hace que cada dato estadístico se vea como una etiqueta informativa */
+.stats span {
+  background-color: grey;
+  padding: 6px 20px;
+  border-radius: 8px;
+}
+
+
